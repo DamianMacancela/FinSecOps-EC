@@ -45,7 +45,9 @@ class TestSOAREngineAndForensics(unittest.TestCase):
 
     def test_soar_triage_exfiltration_detection(self):
         """Verifica que el motor SOAR active la alerta CRITICAL ante exfiltración masiva."""
-        with tempfile.NamedTemporaryFile("w", delete=False, suffix=".json", encoding="utf-8") as tf:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_dir = Path(tmpdir)
+            temp_path = tmp_dir / "test_logs.json"
             sample_data = [
                 {
                     "timestamp": "2026-10-16T18:00:00Z",
@@ -57,23 +59,25 @@ class TestSOAREngineAndForensics(unittest.TestCase):
                     "table": "Socios_Clientes"
                 }
             ]
-            json.dump(sample_data, tf)
-            temp_path = Path(tf.name)
+            with open(temp_path, "w", encoding="utf-8") as tf:
+                json.dump(sample_data, tf)
 
-        try:
-            engine = FinancialSOAREngine(log_path=temp_path)
+            engine = FinancialSOAREngine(
+                log_path=temp_path,
+                report_path=tmp_dir / "report.md",
+                stix_path=tmp_dir / "bundle.stix.json",
+            )
             engine.execute_triage()
             crit_alert = next((inc for inc in engine.incidents if inc.severity == "CRITICAL"), None)
             self.assertIsNotNone(crit_alert)
             self.assertIn("Exfiltración Masiva", crit_alert.rule_name)
             self.assertTrue(crit_alert.mitre_attack_id.startswith("T1530"))
-        finally:
-            if temp_path.exists():
-                os.remove(temp_path)
 
     def test_soar_triage_fraud_detection(self):
         """Verifica que el motor SOAR active la alerta HIGH ante intento de fraude transaccional."""
-        with tempfile.NamedTemporaryFile("w", delete=False, suffix=".json", encoding="utf-8") as tf:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_dir = Path(tmpdir)
+            temp_path = tmp_dir / "test_logs.json"
             sample_data = [
                 {
                     "timestamp": "2026-10-16T18:00:00Z",
@@ -86,19 +90,19 @@ class TestSOAREngineAndForensics(unittest.TestCase):
                     "mfa_validation": "BYPASSED_TOKEN_REPLAY"
                 }
             ]
-            json.dump(sample_data, tf)
-            temp_path = Path(tf.name)
+            with open(temp_path, "w", encoding="utf-8") as tf:
+                json.dump(sample_data, tf)
 
-        try:
-            engine = FinancialSOAREngine(log_path=temp_path)
+            engine = FinancialSOAREngine(
+                log_path=temp_path,
+                report_path=tmp_dir / "report.md",
+                stix_path=tmp_dir / "bundle.stix.json",
+            )
             engine.execute_triage()
             fraud_alert = next((inc for inc in engine.incidents if inc.severity == "HIGH"), None)
             self.assertIsNotNone(fraud_alert)
             self.assertIn("Fraude Transaccional", fraud_alert.rule_name)
             self.assertIn("WAF ModSecurity", fraud_alert.containment_action)
-        finally:
-            if temp_path.exists():
-                os.remove(temp_path)
 
 
 if __name__ == "__main__":

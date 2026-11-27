@@ -66,8 +66,10 @@ class MerkleTree:
 
 
 class FinancialSOAREngine:
-    def __init__(self, log_path: Path = LOG_FILE):
+    def __init__(self, log_path: Path = LOG_FILE, report_path: Path = REPORT_FILE, stix_path: Path = STIX_FILE):
         self.log_path = log_path
+        self.report_path = report_path
+        self.stix_path = stix_path
         self.incidents: List[SecurityIncident] = []
         self.raw_logs: List[Dict[str, Any]] = []
 
@@ -207,12 +209,12 @@ class FinancialSOAREngine:
         self.export_markdown_report(file_sha256, merkle_root)
         self.export_stix_bundle()
         print("=" * 80)
-        print(f"[+] Reporte Pericial DFIR exportado : {REPORT_FILE.name}")
-        print(f"[+] Inteligencia STIX 2.1 generada  : {STIX_FILE.name}")
+        print(f"[+] Reporte Pericial DFIR exportado : {self.report_path.name}")
+        print(f"[+] Inteligencia STIX 2.1 generada  : {self.stix_path.name}")
         print("=" * 80)
 
     def export_markdown_report(self, sha256_hash: str, merkle_root: str) -> None:
-        with open(REPORT_FILE, "w", encoding="utf-8") as fh:
+        with open(self.report_path, "w", encoding="utf-8") as fh:
             fh.write("# 🚨 Reporte Pericial Automatizado de Incidentes & Cadena de Custodia DFIR\n\n")
             fh.write("> **Generado por FinSecOps-EC SOAR Engine v1.1.0**  \n")
             fh.write("> *Sistema de Auditoría Técnica para Instituciones Financieras (Ecuador)*\n\n")
@@ -258,7 +260,7 @@ class FinancialSOAREngine:
             "id": f"bundle--{hashlib.sha256(b'finsecops-bundle').hexdigest()[:36]}",
             "objects": stix_objects
         }
-        with open(STIX_FILE, "w", encoding="utf-8") as fh:
+        with open(self.stix_path, "w", encoding="utf-8") as fh:
             json.dump(bundle, fh, indent=2)
 
 
