@@ -139,7 +139,7 @@ class FinancialSOAREngine:
         merkle_root = self.calculate_merkle_root()
 
         print("\n" + "=" * 80)
-        print(" 🛡️ FINSECOPS-EC | MOTOR DE TRIAGE AUTOMATIZADO & SOAR (EDICIÓN 2026-2027)")
+        print(" [FINSECOPS-EC v1.1.0] MOTOR DE TRIAGE AUTOMATIZADO & SOAR (BLUE TEAM)")
         print("=" * 80)
         print(f"[*] Archivo de Telemetría     : {self.log_path.name}")
         print(f"[*] Hash SHA-256 Evidencia    : {file_sha256}")
