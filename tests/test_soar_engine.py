@@ -1,10 +1,4 @@
-"""
-=========================================================================================
-UNIT TESTS & VERIFICACIÓN DE INTEGRIDAD FORENSE | FINSECOPS-EC SOAR
-Ejecución: python -m unittest tests/test_soar_engine.py
-Compatibilidad: Python unittest (StdLib) & pytest | Cero dependencias externas
-=========================================================================================
-"""
+"""Unit tests for FinSecOps-EC SOAR triage and Merkle tree verification."""
 
 import sys
 import os
@@ -84,7 +78,7 @@ class TestSOAREngineAndForensics(unittest.TestCase):
                     "event_id": "TEST-02",
                     "source": "Financial_API_Gateway",
                     "user": "victim_user",
-                    "ip": "185.220.101.45",
+                    "ip": "198.51.100.45",
                     "country": "RU",
                     "amount_usd": 7500.00,
                     "mfa_validation": "BYPASSED_TOKEN_REPLAY"

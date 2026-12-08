@@ -16,9 +16,11 @@
 
 ---
 
-## 📌 Visión General del Proyecto (Estándares 2026-2027)
+## 📌 Visión General del Proyecto
 
-**FinSecOps-EC** es una suite integral de **Ingeniería de Detección (Blue Team), Aseguramiento Avanzado de Bases de Datos, Automatización de Respuesta a Incidentes (SOAR) y Gobernanza, Riesgo y Cumplimiento (GRC)** diseñada específicamente para el sector financiero ecuatoriano (**Bancos y Cooperativas de Ahorro y Crédito de los Segmentos 1 y 2**).
+**FinSecOps-EC** es una suite de **Ingeniería de Detección (Blue Team), Aseguramiento de Bases de Datos, Automatización SOAR y Gobernanza (GRC)** diseñada para entornos financieros ecuatorianos (**Bancos y Cooperativas de Ahorro y Crédito**).
+
+> **Alcance de pruebas y laboratorio:** Todos los logs de muestra, cuentas de prueba e IPs (`RFC 5737` `198.51.100.x` y `RFC 1918`) utilizados en simulaciones y pruebas son datos sintéticos de laboratorio controlado. Ver [SECURITY.md](SECURITY.md) y el caso documentado en [`case-studies/CS-01_AiTM_Session_Replay_And_Core_Exfil.md`](case-studies/CS-01_AiTM_Session_Replay_And_Core_Exfil.md).
 
 El proyecto materializa una arquitectura de **Defensa en Profundidad (Zero Trust Architecture - NIST SP 800-207)** que resuelve la desconexión tradicional entre las operaciones técnicas del SOC y el marco regulatorio vinculante del Ecuador: las Resoluciones de Canales Electrónicos y Riesgo Operativo de la **SEPS y Superintendencia de Bancos**, las directrices de la **Ley Orgánica de Protección de Datos Personales (LOPDP)** y los estándares internacionales **ISO/IEC 27001:2022** y **NIST Cybersecurity Framework 2.0 (CSF 2.0)**.
 

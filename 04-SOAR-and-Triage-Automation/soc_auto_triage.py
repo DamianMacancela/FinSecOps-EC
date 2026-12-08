@@ -1,9 +1,6 @@
-"""
-=========================================================================================
-FINSECOPS-EC | MOTOR DE TRIAGE AUTOMATIZADO & SOAR AVANZADO (BLUE TEAM & DFIR)
-Estándares: 2026-2027 | Python 3.10+ | Tipado Estricto | Criptografía Forense Merkle Tree
-Cumplimiento: ISO/IEC 27001:2022 (A.5.26, A.5.28) | LOPDP Ecuador (Art. 40, 43) | SEPS
-=========================================================================================
+"""FinSecOps-EC SOAR triage engine with SHA-256 / Merkle tree integrity and STIX 2.1 export.
+
+All sample accounts and IPs (RFC 5737 TEST-NET-2 / RFC 1918) are synthetic lab fixtures.
 """
 
 import os
@@ -100,7 +97,7 @@ class FinancialSOAREngine:
                 "event_id": "SEC-EVT-1002",
                 "source": "Financial_API_Gateway",
                 "user": "socio_azuay_8841",
-                "ip": "185.220.101.45",
+                "ip": "198.51.100.45",
                 "country": "RU",
                 "action": "API_TRANSFER_EXEC",
                 "amount_usd": 9500.00,

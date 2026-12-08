@@ -1,10 +1,6 @@
-"""
-=========================================================================================
-FINSECOPS-EC | SIMULADOR DE CAMPAÑA DE CIBERATAQUE FINANCIERO MULTI-ETAPA
-Objetivo: Generar telemetría realista para validar defensas Blue Team & Microsoft Sentinel
-Escenario: Amenaza Persistente Avanzada (APT) Financiera contra Cooperativa / Banco
-Estándar 2026-2027: Simulación de Ataques Adversarios Basada en MITRE ATT&CK
-=========================================================================================
+"""Multi-stage financial attack simulator for FinSecOps-EC lab validation.
+
+Generates synthetic telemetry strictly using RFC 5737 TEST-NET-2 and RFC 1918 ranges.
 """
 
 import sys
@@ -34,7 +30,7 @@ def simulate_full_campaign():
         "event_id": "RECON-001",
         "source": "BancaWeb_WAF",
         "user": "anonymous_scanner",
-        "ip": "185.220.101.45",
+        "ip": "198.51.100.45",
         "country": "RU",
         "action": "PROBE_API_METHODS",
         "endpoint": "/api/v1/auth/login",
@@ -51,7 +47,7 @@ def simulate_full_campaign():
         "event_id": "AUTH-002",
         "source": "Financial_API_Gateway",
         "user": "socio_azuay_8841",
-        "ip": "185.220.101.45",
+        "ip": "198.51.100.45",
         "country": "RU",
         "action": "API_TRANSFER_EXEC",
         "amount_usd": 9500.00,
